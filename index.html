@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Marks Management</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 60%;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
+        input {
+            margin: 5px;
+            padding: 5px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin-top: 10px;
+        }
+    </style>
+
+    <script>
+        function calculateResult() {
+
+            let name = document.getElementById("name").value;
+            let enroll = document.getElementById("enroll").value;
+
+            let m1 = parseFloat(document.getElementById("m1").value);
+            let m2 = parseFloat(document.getElementById("m2").value);
+            let m3 = parseFloat(document.getElementById("m3").value);
+
+            // Validation
+            if (name == "" || enroll == "" || isNaN(m1) || isNaN(m2) || isNaN(m3)) {
+                alert("Please fill all fields correctly");
+                return;
+            }
+
+            if (m1 < 0 || m1 > 100 || m2 < 0 || m2 > 100 || m3 < 0 || m3 > 100) {
+                alert("Marks should be between 0 and 100");
+                return;
+            }
+
+            let total = m1 + m2 + m3;
+            let percentage = total / 3;
+
+            let grade;
+
+            if (percentage >= 90) {
+                grade = "A+";
+            }
+            else if (percentage >= 75) {
+                grade = "A";
+            }
+            else if (percentage >= 60) {
+                grade = "B";
+            }
+            else if (percentage >= 40) {
+                grade = "C";
+            }
+            else {
+                grade = "Fail";
+            }
+
+            // Display Result
+            document.getElementById("result").innerHTML = `
+                <table>
+                    <tr>
+                        <th>Name</th>
+                        <th>Enrollment No</th>
+                        <th>Total Marks</th>
+                        <th>Percentage</th>
+                        <th>Grade</th>
+                    </tr>
+
+                    <tr>
+                        <td>${name}</td>
+                        <td>${enroll}</td>
+                        <td>${total}</td>
+                        <td>${percentage.toFixed(2)}%</td>
+                        <td>${grade}</td>
+                    </tr>
+                </table>
+            `;
+        }
+
+        function resetForm() {
+
+            document.getElementById("studentForm").reset();
+
+            document.getElementById("result").innerHTML = "";
+        }
+    </script>
+</head>
+
+<body>
+
+    <h2>Student Marks Management System</h2>
+
+    <form id="studentForm">
+
+        <label>Student Name:</label><br>
+        <input type="text" id="name"><br>
+
+        <label>Enrollment Number:</label><br>
+        <input type="text" id="enroll"><br>
+
+        <label>Subject 1 Marks:</label><br>
+        <input type="number" id="m1"><br>
+
+        <label>Subject 2 Marks:</label><br>
+        <input type="number" id="m2"><br>
+
+        <label>Subject 3 Marks:</label><br>
+        <input type="number" id="m3"><br>
+
+        <button type="button" onclick="calculateResult()">
+            Calculate
+        </button>
+
+        <button type="button" onclick="resetForm()">
+            Reset
+        </button>
+
+    </form>
+
+    <div id="result"></div>
+
+</body>
+</html>
